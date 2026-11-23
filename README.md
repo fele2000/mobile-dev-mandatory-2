@@ -17,7 +17,7 @@ React Native · Expo · React Navigation · Reanimated · Firebase (Auth og Fire
 
 ## Kom i gang
 
-> Projektet er ikke oprettet endnu. Vejledningen opdateres, når Expo-projektet findes.
+Kræver Node 26 (LTS).
 
 ```bash
 npm install
