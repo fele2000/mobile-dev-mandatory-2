@@ -8,7 +8,7 @@ Soloprojekt. Emnet er godkendt af underviser.
 Et gættespil i React Native (Expo). Spilleren får vist et helt Magic: The Gathering-kort (en commander, dvs. et kort,
 der kan lede et Commander-deck, typisk en legendary creature), men
 kortets navn er dækket til. Spilleren skriver et gæt på navnet. Efter gættet afslører en kort
-animation navnet (det, der dækker, glider eller toner væk), uanset om svaret var rigtigt eller forkert.
+animation navnet (tildækningen toner væk på 0,5 sekund), uanset om svaret var rigtigt eller forkert.
 
 - Spilleren starter med **5 liv** for hele spillet.
 - Der er **ét gæt pr. kort**. Efter gættet kommer der altid et nyt kort.
@@ -26,7 +26,7 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 | Animation            | Den indbyggede `Animated` (ingen ekstra pakke)              | Kursets emne: bevægelser og animation (uge 45)         |
 | Cloud-database       | Firebase Firestore                                          | Highscores, så niveauet passer til kursets cloud-emner |
 | Login                | Firebase Auth (e-mail/adgangskode)                          | Kursets emne: brugeradministration (uge 43)            |
-| Lokal lagring        | AsyncStorage                                                | Lokal bedste score og indstillinger                    |
+| Lokal lagring        | AsyncStorage                                                | Husker login mellem app-starter (Firebase Auth)        |
 
 ### Scryfall – vigtige detaljer
 
@@ -35,7 +35,6 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 - **Faldgrube:** Billedserveren (`cards.scryfall.io`) afviser Androids standard-User-Agent (`okhttp`) med 400.
   `<Image>` på Android ignorerer `headers` i `source` (testet: stadig 400). Derfor henter `scryfall.js` billedet selv med
   `fetch` og vores User-Agent og giver `<Image>` det som data-URI (`FileReader.readAsDataURL`).
-- Dobbeltsidede kort er ikke med i spillet for nu. De udelukkes med `-is:dfc` i forespørgslen.
 - Krav: Send headerne `User-Agent` (et appnavn) og `Accept: application/json`. Hold under ca. 10 kald i sekundet.
 - **Faldgrube:** Mange kort nævner deres eget navn i regelteksten. Brug `-o:~` i forespørgslen for at
   udelukke dem (`~` står for kortets eget navn i Scryfalls søgesyntaks).
@@ -46,7 +45,6 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
   ("U.S.S. Enterprise-D", "Lt. Arex"). Derfor `-name:/\./`, som fjerner 32 kort (testet: 13 lækkede navnet).
   `layout:normal` fjerner alt, der ikke er et almindeligt kort: tokens, emblemer, planes, schemes, dobbeltsidede, split-,
   flip- og adventure-kort samt `front_card`. Rammefiltrene sikrer, at navnebjælken sidder samme sted.
-- Mulig sværhedsgrad: Let = `is:commander` eller kendte/populære kort, svær = alle kort.
 
 ### Tildækning af navnet
 
@@ -54,8 +52,16 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 - Et `View` lægges absolut oven på billedet med **procentbaseret** position: top 4,5 %, højde 6,5 %, 5,5 % fra hver side
   (målt på 2015-rammen). Så passer overlayet uanset skærmstørrelse. Procenterne står direkte i `CardImage`s style.
 - Hele navnebjælken dækkes, også manaomkostningen (den kan senere blive et hint).
-- Kort med andre layouts (gamle kanter, "showcase", fuld kunst) kan have navnet et andet sted.
-  Afgræns med f.eks. `frame:2015` i forespørgslen.
+- Kort med andre rammer (gamle kanter, showcase, fuld kunst) har navnet et andet sted. De udelukkes i forespørgslen.
+- Afsløring: tildækningen er et `Animated.View`, hvis `opacity` animeres fra 1 til 0 med `Animated.timing` (500 ms).
+
+### Layout på spilskærmen og tastaturet
+
+- `KeyboardAvoidingView` (`behavior="padding"`) skubber indholdet op over tastaturet. Uden den dækker tastaturet feltet,
+  fordi skærmene i native stack ikke selv bliver mindre på Android.
+- Kortets størrelse beregnes ud fra den plads, der er: højst 90 % af skærmbredden, og lavt nok til, at feltet kan være
+  under det. Højden kommer fra `onLayout`, og der afsættes `SPACE_BELOW_CARD = 155` punkter under kortet (fundet ved test).
+  Når tastaturet åbner, bliver området lavere, og kortet bliver automatisk mindre.
 
 ### Gæt med forslag (auto-fill som i LoLdle)
 
@@ -91,7 +97,7 @@ src/
                        #   scryfall.js (tilfældigt kort og alle navne), firebase.js (opsætning),
                        #   auth.js (login, opret, log ud), highscores.js (CRUD)
   utils/               # Rene hjælpefunktioner uden React. Kun hvis der opstår behov
-  constants.js         # Kun værdier, der bruges flere steder (f.eks. START_LIVES = 5). Oprettes først ved behov
+  constants.js         # Kun værdier, der bruges flere steder. Ikke oprettet (START_LIVES ligger i useGame)
 ```
 
 **Regler:**
@@ -139,7 +145,7 @@ Firebase-konfigurationen ligger i `.env` (ikke committed). Skabelonen er `.env.e
 | Uge | Dato          | Mål                                                                                                              |
 | --- | ------------- | ---------------------------------------------------------------------------------------------------------------- |
 | 47  | 16/11–22/11   | Plan og CLAUDE.md. Emnet godkendt af Jon ✓. Expo-projekt oprettes og kører på Android                            |
-| 48  | 23/11–29/11   | Scryfall, tildækning, gæt med forslag, animation, liv/score, navigation, Firebase Auth og highscores              |
+| 48  | 23/11–29/11   | Scryfall, tildækning, gæt med forslag, animation, liv/score, navigation, Firebase Auth og highscores ✓            |
 | 49  | 30/11–4/12    | Test og rettelser. **Video under 1 min. sendes til jone@ek.dk senest fre. 4/12 kl. 23.59**                       |
 | 50  | 7/12–13/12    | Buffer                                                                                                           |
 | 51  | 14/12–        | Polering, fejlhåndtering, screenshots og skriftlig forklaring                                                    |
