@@ -13,7 +13,7 @@ er dækket til, og skal skrive kortets navn. Du har 5 liv. Efter hvert gæt afsl
 
 ## Teknologi
 
-React Native · Expo · React Navigation · Reanimated · Firebase (Auth og Firestore) · Scryfall API
+React Native · Expo · React Navigation · Animated · Firebase (Auth og Firestore) · Scryfall API
 
 ## Kom i gang
 

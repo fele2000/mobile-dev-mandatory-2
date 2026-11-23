@@ -23,7 +23,7 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 | Test-enhed           | Fysisk Android-telefon via Expo Go                          | Hurtigt at teste                                       |
 | Kortdata og billeder | [Scryfall API](https://scryfall.com/docs/api)               | Gratis, ingen API-nøgle, har billeder i høj kvalitet   |
 | Navigation           | `@react-navigation/native` + `native-stack`                 | Som i kurset (uge 37)                                  |
-| Animation            | `react-native-reanimated` (eller den indbyggede `Animated`) | Kursets emne: bevægelser og animation (uge 45)         |
+| Animation            | Den indbyggede `Animated` (ingen ekstra pakke)              | Kursets emne: bevægelser og animation (uge 45)         |
 | Cloud-database       | Firebase Firestore                                          | Highscores, så niveauet passer til kursets cloud-emner |
 | Login                | Firebase Auth (e-mail/adgangskode)                          | Kursets emne: brugeradministration (uge 43)            |
 | Lokal lagring        | AsyncStorage                                                | Lokal bedste score og indstillinger                    |
@@ -57,16 +57,19 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 - Kort med andre layouts (gamle kanter, "showcase", fuld kunst) kan have navnet et andet sted.
   Afgræns med f.eks. `frame:2015` i forespørgslen.
 
-### Sammenligning af gæt
+### Gæt med forslag (auto-fill som i LoLdle)
 
-- Normalisér: små bogstaver, trim mellemrum, fjern tegnsætning og accenter (`Æther` → `aether`).
-- Overvej en lille fejlmargin (Levenshtein-afstand ≤ 1–2) for tastefejl. Beslut senere.
+- Ved start hentes navnene på alle kort i spillet (samme forespørgsel, ca. 900 navne, 6 sider fra `/cards/search`).
+- Mens spilleren skriver, vises navne, der **starter med** teksten, i en `FlatList` lige over feltet (oven på kortets
+  nederste del), så tastaturet ikke dækker den. Filtreringen sker lokalt, så der er ingen kald til Scryfall pr. tastetryk.
+- Et tryk på et forslag er gættet. Gættet er derfor altid et præcist kortnavn, og tjekket er bare `guess === card.name`.
+  Der er ikke brug for normalisering eller tolerance for tastefejl.
 
 ## 3. Skærme
 
 1. **Login / opret bruger** (Firebase Auth)
 2. **Hjem**: start spil, se highscores, log ud
-3. **Spil**: kortbillede med tildækning, tekstfelt, knappen "Gæt", liv (♥×5), score
+3. **Spil**: kortbillede med tildækning, tekstfelt med forslag (tryk = gæt), liv (♥×5), score
 4. **Afslør** (del af spilskærmen): animation, der fjerner tildækningen, og visning af rigtigt/forkert, derefter "Næste kort"
 5. **Game over**: score, gemmes i Firestore
 6. **Highscores**: liste (FlatList) fra Firestore, sorteret efter score
@@ -81,13 +84,12 @@ src/
   screens/             # Én fil pr. skærm. Sætter komponenter sammen og viser data
                        #   LoginScreen, HomeScreen, GameScreen, GameOverScreen, HighscoreScreen
   components/          # Genbrugelige UI-dele uden egen datahentning
-                       #   CardImage (billede og tildækning), LivesDisplay, GuessInput
+                       #   CardImage (billede og tildækning), LivesDisplay, GuessInput (felt og forslag)
   navigation/          # AppNavigator.js: stack-navigatoren
   hooks/               # Spillogik som custom hook: useGame (liv, score, nyt kort, gæt)
   services/            # Al kontakt med omverdenen
-                       #   scryfall.js (hent kort), firebase.js (opsætning), highscores.js (CRUD)
-  utils/               # Rene hjælpefunktioner uden React, nemme at teste
-                       #   normalizeName.js, isCorrectGuess.js
+                       #   scryfall.js (tilfældigt kort og alle navne), firebase.js (opsætning), highscores.js (CRUD)
+  utils/               # Rene hjælpefunktioner uden React. Kun hvis der opstår behov
   constants.js         # Kun værdier, der bruges flere steder (f.eks. START_LIVES = 5). Oprettes først ved behov
 ```
 

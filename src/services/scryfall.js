@@ -25,3 +25,20 @@ export async function fetchRandomCard() {
 
   return { name: card.name, imageUri };
 }
+
+// Fetches the names of all cards the game can show (used for the suggestions).
+// Scryfall returns 175 cards per page, so we keep asking for the next page.
+// The pages are fetched one after another, which keeps us under Scryfall's rate limit.
+export async function fetchAllNames() {
+  let url = "https://api.scryfall.com/cards/search?q=" + encodeURIComponent(QUERY);
+  const names = [];
+
+  while (url) {
+    const response = await fetch(url, { headers: HEADERS });
+    const page = await response.json();
+    names.push(...page.data.map((card) => card.name));
+    url = page.has_more ? page.next_page : null;
+  }
+
+  return names;
+}
