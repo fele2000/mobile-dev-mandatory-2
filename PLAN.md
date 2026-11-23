@@ -71,8 +71,8 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 2. **Hjem**: start spil, se highscores, log ud
 3. **Spil**: kortbillede med tildækning, tekstfelt med forslag (tryk = gæt), liv (♥×5), score
 4. **Afslør** (del af spilskærmen): animation, der fjerner tildækningen, og visning af rigtigt/forkert, derefter "Næste kort"
-5. **Game over**: score, gemmes i Firestore
-6. **Highscores**: liste (FlatList) fra Firestore, sorteret efter score
+5. **Game over**: score, gemmes i Firestore. Spil igen, highscores eller hjem
+6. **Highscores**: liste (FlatList) fra Firestore, sorteret efter score. Egen score kan slettes
 
 ## 4. Mappestruktur
 
@@ -84,11 +84,12 @@ src/
   screens/             # Én fil pr. skærm. Sætter komponenter sammen og viser data
                        #   LoginScreen, HomeScreen, GameScreen, GameOverScreen, HighscoreScreen
   components/          # Genbrugelige UI-dele uden egen datahentning
-                       #   CardImage (billede og tildækning), LivesDisplay, GuessInput (felt og forslag)
-  navigation/          # AppNavigator.js: stack-navigatoren
+                       #   CardImage (billede og tildækning), GuessInput (felt og forslag)
+  navigation/          # AppNavigator.js: stack-navigatoren. Viser Login eller spillets skærme efter login-status
   hooks/               # Spillogik som custom hook: useGame (liv, score, nyt kort, gæt)
   services/            # Al kontakt med omverdenen
-                       #   scryfall.js (tilfældigt kort og alle navne), firebase.js (opsætning), highscores.js (CRUD)
+                       #   scryfall.js (tilfældigt kort og alle navne), firebase.js (opsætning),
+                       #   auth.js (login, opret, log ud), highscores.js (CRUD)
   utils/               # Rene hjælpefunktioner uden React. Kun hvis der opstår behov
   constants.js         # Kun værdier, der bruges flere steder (f.eks. START_LIVES = 5). Oprettes først ved behov
 ```
@@ -102,24 +103,45 @@ src/
 
 ## 5. Datamodel (Firestore)
 
+Ét dokument pr. bruger med brugerens bedste score. Dokumentets id er brugerens uid.
+
 ```
-highscores/{autoId}
-  userId: string
-  displayName: string
+highscores/{uid}
+  name: string     # brugerens displayName, sat ved oprettelse
   score: number
-  createdAt: timestamp
 ```
 
-CRUD-dækning: create (gem score), read (leaderboard), update (f.eks. brugerens visningsnavn), delete (slet egne scores).
+CRUD-dækning:
+
+- **Create:** første spil opretter dokumentet (`setDoc`).
+- **Read:** top 20 på highscore-skærmen (`getDocs` med `orderBy("score", "desc")`).
+- **Update:** ny rekord opdaterer dokumentet (`updateDoc`).
+- **Delete:** brugeren kan slette sin egen score (`deleteDoc`).
+
+Sikkerhedsregler (Firestore → Rules):
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /highscores/{userId} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+Firebase-konfigurationen ligger i `.env` (ikke committed). Skabelonen er `.env.example`.
 
 ## 6. Milepæle
 
 | Uge | Dato          | Mål                                                                                                              |
 | --- | ------------- | ---------------------------------------------------------------------------------------------------------------- |
 | 47  | 16/11–22/11   | Plan og CLAUDE.md. Emnet godkendt af Jon ✓. Expo-projekt oprettes og kører på Android                            |
-| 48  | 23/11–29/11   | Scryfall-kald, kortvisning med tildækning, gæt-logik, liv og score                                               |
-| 49  | 30/11–4/12    | Afslør-animation, navigation, game over. **Video under 1 min. sendes til jone@ek.dk senest fre. 4/12 kl. 23.59** |
-| 50  | 7/12–13/12    | Firebase Auth og Firestore-highscores                                                                            |
+| 48  | 23/11–29/11   | Scryfall, tildækning, gæt med forslag, animation, liv/score, navigation, Firebase Auth og highscores              |
+| 49  | 30/11–4/12    | Test og rettelser. **Video under 1 min. sendes til jone@ek.dk senest fre. 4/12 kl. 23.59**                       |
+| 50  | 7/12–13/12    | Buffer                                                                                                           |
 | 51  | 14/12–        | Polering, fejlhåndtering, screenshots og skriftlig forklaring                                                    |
 | —   | 12.–15/1 2027 | Eksamen                                                                                                          |
 

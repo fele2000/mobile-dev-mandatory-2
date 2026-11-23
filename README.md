@@ -3,7 +3,7 @@
 Et gættespil til mobilen, bygget i React Native (Expo). Du ser en Magic: The Gathering-commander, hvor navnet
 er dækket til, og skal skrive kortets navn. Du har 5 liv. Efter hvert gæt afslører en animation det rigtige navn.
 
-## Funktioner (planlagt)
+## Funktioner
 
 - Tilfældige commanders (rare og mythic) hentet fra [Scryfall API](https://scryfall.com/docs/api)
 - Navnet på kortet er dækket til og afsløres med en animation efter hvert gæt
@@ -17,7 +17,8 @@ React Native · Expo · React Navigation · Animated · Firebase (Auth og Firest
 
 ## Kom i gang
 
-Kræver Node 26 (LTS).
+Kræver Node 26 (LTS) og et Firebase-projekt med Email/Password-login og Firestore.
+Kopiér `.env.example` til `.env` og udfyld værdierne fra Firebase-konsollen.
 
 ```bash
 npm install

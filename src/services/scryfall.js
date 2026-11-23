@@ -26,10 +26,17 @@ export async function fetchRandomCard() {
   return { name: card.name, imageUri };
 }
 
+// The names are saved here after the first fetch, so a new game doesn't fetch them again.
+let cachedNames = null;
+
 // Fetches the names of all cards the game can show (used for the suggestions).
 // Scryfall returns 175 cards per page, so we keep asking for the next page.
 // The pages are fetched one after another, which keeps us under Scryfall's rate limit.
 export async function fetchAllNames() {
+  if (cachedNames) {
+    return cachedNames;
+  }
+
   let url = "https://api.scryfall.com/cards/search?q=" + encodeURIComponent(QUERY);
   const names = [];
 
@@ -40,5 +47,6 @@ export async function fetchAllNames() {
     url = page.has_more ? page.next_page : null;
   }
 
+  cachedNames = names;
   return names;
 }

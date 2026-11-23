@@ -44,7 +44,7 @@ export default function GuessInput({ names, onGuess }) {
 
 const styles = StyleSheet.create({
   container: {
-    width: "85%",
+    width: "90%",
   },
   input: {
     borderWidth: 1,
