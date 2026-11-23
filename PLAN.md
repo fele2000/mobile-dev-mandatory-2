@@ -31,11 +31,16 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 
 - Tilfældigt kort: `GET https://api.scryfall.com/cards/random?q=<query>`
 - Billede: `image_uris.normal` (488×680) eller `image_uris.large`.
+- **Faldgrube:** Billedserveren (`cards.scryfall.io`) afviser Androids standard-User-Agent (`okhttp`) med 400.
+  `<Image>` på Android ignorerer `headers` i `source` (testet: stadig 400). Derfor henter `scryfall.js` billedet selv med
+  `fetch` og vores User-Agent og giver `<Image>` det som data-URI (`FileReader.readAsDataURL`).
 - Dobbeltsidede kort er ikke med i spillet for nu. De udelukkes med `-is:dfc` i forespørgslen.
 - Krav: Send headerne `User-Agent` (et appnavn) og `Accept: application/json`. Hold under ca. 10 kald i sekundet.
 - **Faldgrube:** Mange kort nævner deres eget navn i regelteksten. Brug `-o:~` i forespørgslen for at
   udelukke dem (`~` står for kortets eget navn i Scryfalls søgesyntaks).
-- Forslag til basisforespørgsel: `-o:~ -is:dfc -t:token -is:funny game:paper` (skal testes og justeres).
+- Basisforespørgsel (testet, ca. 10.000 kort):
+  `-o:~ -is:dfc -is:split -is:flip -is:adventure -t:token -is:funny game:paper frame:2015 -is:fullart -is:showcase -is:borderless -is:extendedart`.
+  Split-, flip- og adventure-kort udelukkes, fordi de har to navne. Rammefiltrene sikrer, at navnebjælken sidder samme sted.
 - Mulig sværhedsgrad: Let = `is:commander` eller kendte/populære kort, svær = alle kort.
 
 ### Tildækning af navnet
