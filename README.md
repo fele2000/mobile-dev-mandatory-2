@@ -1,11 +1,11 @@
-# Guess the Card 🃏
+# Guess the Commander 🃏
 
-Et gættespil til mobilen, bygget i React Native (Expo). Du ser et Magic: The Gathering-kort, hvor navnet
+Et gættespil til mobilen, bygget i React Native (Expo). Du ser en Magic: The Gathering-commander, hvor navnet
 er dækket til, og skal skrive kortets navn. Du har 5 liv. Efter hvert gæt afslører en animation det rigtige navn.
 
 ## Funktioner (planlagt)
 
-- Tilfældige kort hentet fra [Scryfall API](https://scryfall.com/docs/api)
+- Tilfældige commanders (rare og mythic) hentet fra [Scryfall API](https://scryfall.com/docs/api)
 - Navnet på kortet er dækket til og afsløres med en animation efter hvert gæt
 - 5 liv, score og game over
 - Login med Firebase Auth

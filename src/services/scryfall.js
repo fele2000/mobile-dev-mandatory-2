@@ -1,10 +1,12 @@
 // Scryfall requires these headers on every request.
-const HEADERS = { "User-Agent": "GuessTheCard/1.0", Accept: "application/json" };
+const HEADERS = { "User-Agent": "GuessTheCommander/1.0", Accept: "application/json" };
 
-// Only normal cards with one name, a modern frame, and no self-reference in the text.
+// Only normal rare/mythic cards that can be a commander, with a modern frame
+// and no self-reference in the text. Names with a period ("U.S.S. Enterprise")
+// are skipped, because Scryfall's -o:~ misses their short names in the text.
 const QUERY =
-  "-o:~ -is:dfc -is:split -is:flip -is:adventure -t:token -is:funny game:paper " +
-  "frame:2015 -is:fullart -is:showcase -is:borderless -is:extendedart";
+  "-o:~ is:commander layout:normal (r:rare or r:mythic) -is:funny game:paper " +
+  "frame:2015 -is:fullart -is:showcase -is:borderless -is:extendedart -name:/\\./";
 
 export async function fetchRandomCard() {
   const url = "https://api.scryfall.com/cards/random?q=" + encodeURIComponent(QUERY);

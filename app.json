@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Guess the Card",
-    "slug": "guess-the-card",
+    "name": "Guess the Commander",
+    "slug": "guess-the-commander",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

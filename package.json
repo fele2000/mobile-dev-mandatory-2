@@ -1,5 +1,5 @@
 {
-  "name": "guess-the-card",
+  "name": "guess-the-commander",
   "version": "1.0.0",
   "main": "index.js",
   "dependencies": {

@@ -1,11 +1,12 @@
-# Projektplan – "Guess the Card" (MTG-gættespil)
+# Projektplan – "Guess the Commander" (MTG-gættespil)
 
 Mandatory 2 / eksamensprojekt – Mobiludvikling (React Native), efterår 2026.
 Soloprojekt. Emnet er godkendt af underviser.
 
 ## 1. Idé
 
-Et gættespil i React Native (Expo). Spilleren får vist et helt Magic: The Gathering-kort, men
+Et gættespil i React Native (Expo). Spilleren får vist et helt Magic: The Gathering-kort (en commander, dvs. et kort,
+der kan lede et Commander-deck, typisk en legendary creature), men
 kortets navn er dækket til. Spilleren skriver et gæt på navnet. Efter gættet afslører en kort
 animation navnet (det, der dækker, glider eller toner væk), uanset om svaret var rigtigt eller forkert.
 
@@ -38,16 +39,21 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 - Krav: Send headerne `User-Agent` (et appnavn) og `Accept: application/json`. Hold under ca. 10 kald i sekundet.
 - **Faldgrube:** Mange kort nævner deres eget navn i regelteksten. Brug `-o:~` i forespørgslen for at
   udelukke dem (`~` står for kortets eget navn i Scryfalls søgesyntaks).
-- Basisforespørgsel (testet, ca. 10.000 kort):
-  `-o:~ -is:dfc -is:split -is:flip -is:adventure -t:token -is:funny game:paper frame:2015 -is:fullart -is:showcase -is:borderless -is:extendedart`.
-  Split-, flip- og adventure-kort udelukkes, fordi de har to navne. Rammefiltrene sikrer, at navnebjælken sidder samme sted.
+- Basisforespørgsel (testet, ca. 900 kort):
+  `-o:~ is:commander layout:normal (r:rare or r:mythic) -is:funny game:paper frame:2015 -is:fullart -is:showcase -is:borderless -is:extendedart -name:/\./`.
+  Kun rare og mythic rare-kort, der kan være commander (mest legendary creatures).
+- `-o:~` fanger også korte navne i teksten ("Abaddon" for "Abaddon the Despoiler"), men ikke for navne med punktum
+  ("U.S.S. Enterprise-D", "Lt. Arex"). Derfor `-name:/\./`, som fjerner 32 kort (testet: 13 lækkede navnet).
+  `layout:normal` fjerner alt, der ikke er et almindeligt kort: tokens, emblemer, planes, schemes, dobbeltsidede, split-,
+  flip- og adventure-kort samt `front_card`. Rammefiltrene sikrer, at navnebjælken sidder samme sted.
 - Mulig sværhedsgrad: Let = `is:commander` eller kendte/populære kort, svær = alle kort.
 
 ### Tildækning af navnet
 
 - Kortbilledet vises med fast billedformat (488:680 ≈ 0,717).
-- Et `View` lægges absolut oven på billedet med **procentbaseret** position (navnebjælken ligger ca. 4–10 %
-  fra toppen, ca. 7–80 % i bredden; skal finjusteres). Så passer overlayet uanset skærmstørrelse.
+- Et `View` lægges absolut oven på billedet med **procentbaseret** position: top 4,5 %, højde 6,5 %, 5,5 % fra hver side
+  (målt på 2015-rammen). Så passer overlayet uanset skærmstørrelse. Procenterne står direkte i `CardImage`s style.
+- Hele navnebjælken dækkes, også manaomkostningen (den kan senere blive et hint).
 - Kort med andre layouts (gamle kanter, "showcase", fuld kunst) kan have navnet et andet sted.
   Afgræns med f.eks. `frame:2015` i forespørgslen.
 
@@ -82,7 +88,7 @@ src/
                        #   scryfall.js (hent kort), firebase.js (opsætning), highscores.js (CRUD)
   utils/               # Rene hjælpefunktioner uden React, nemme at teste
                        #   normalizeName.js, isCorrectGuess.js
-  constants.js         # Faste værdier: START_LIVES = 5, farver, overlay-procenter
+  constants.js         # Kun værdier, der bruges flere steder (f.eks. START_LIVES = 5). Oprettes først ved behov
 ```
 
 **Regler:**

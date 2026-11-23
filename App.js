@@ -1,7 +1,8 @@
-// Temporary test screen: shows a random card from Scryfall.
+// Temporary test screen: shows a random card with the name covered.
 import { useEffect, useState } from "react";
-import { Button, Image, Text, View } from "react-native";
+import { Button, View } from "react-native";
 import { fetchRandomCard } from "./src/services/scryfall";
+import CardImage from "./src/components/CardImage";
 
 export default function App() {
   const [card, setCard] = useState(null);
@@ -16,12 +17,7 @@ export default function App() {
 
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 16 }}>
-      {card && (
-        <>
-          <Image source={{ uri: card.imageUri }} style={{ width: "85%", aspectRatio: 488 / 680 }} />
-          <Text>{card.name}</Text>
-        </>
-      )}
+      {card && <CardImage imageUri={card.imageUri} />}
       <Button title="New card" onPress={loadCard} />
     </View>
   );
