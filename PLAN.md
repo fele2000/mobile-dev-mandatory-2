@@ -1,7 +1,7 @@
 # Projektplan – "Guess the Card" (MTG-gættespil)
 
 Mandatory 2 / eksamensprojekt – Mobiludvikling (React Native), efterår 2026.
-Soloprojekt. **Emnet er ikke godkendt af underviser endnu.**
+Soloprojekt. Emnet er godkendt af underviser.
 
 ## 1. Idé
 
@@ -9,13 +9,10 @@ Et gættespil i React Native (Expo). Spilleren får vist et helt Magic: The Gath
 kortets navn er dækket til. Spilleren skriver et gæt på navnet. Efter gættet afslører en kort
 animation navnet (det, der dækker, glider eller toner væk), uanset om svaret var rigtigt eller forkert.
 
-- Spilleren starter med **5 liv**.
-- Et forkert gæt koster 1 liv. Et rigtigt gæt giver point.
+- Spilleren starter med **5 liv** for hele spillet.
+- Der er **ét gæt pr. kort**. Efter gættet kommer der altid et nyt kort.
+- Et rigtigt gæt giver point. Et forkert gæt koster 1 liv.
 - Ved 0 liv er spillet slut, og spilleren ser sin score.
-
-> Åbent spørgsmål: Får man ét gæt pr. kort (forkert = mister liv og går videre til næste kort),
-> eller flere gæt pr. kort, hvor hvert forkert gæt koster et liv? Planen går ud fra
-> **ét gæt pr. kort** indtil andet er besluttet.
 
 ## 2. Teknologi
 
@@ -33,7 +30,8 @@ animation navnet (det, der dækker, glider eller toner væk), uanset om svaret v
 ### Scryfall – vigtige detaljer
 
 - Tilfældigt kort: `GET https://api.scryfall.com/cards/random?q=<query>`
-- Billede: `image_uris.normal` (488×680) eller `image_uris.large`. Kort med to sider har billeder i `card_faces[].image_uris`.
+- Billede: `image_uris.normal` (488×680) eller `image_uris.large`.
+- Dobbeltsidede kort er ikke med i spillet for nu. De udelukkes med `-is:dfc` i forespørgslen.
 - Krav: Send headerne `User-Agent` (et appnavn) og `Accept: application/json`. Hold under ca. 10 kald i sekundet.
 - **Faldgrube:** Mange kort nævner deres eget navn i regelteksten. Brug `-o:~` i forespørgslen for at
   udelukke dem (`~` står for kortets eget navn i Scryfalls søgesyntaks).
@@ -105,7 +103,7 @@ CRUD-dækning: create (gem score), read (leaderboard), update (f.eks. brugerens 
 
 | Uge | Dato          | Mål                                                                                                              |
 | --- | ------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 47  | 16/11–22/11   | Plan og CLAUDE.md. **Få emnet godkendt af Jon.** Expo-projekt oprettes og kører på Android                       |
+| 47  | 16/11–22/11   | Plan og CLAUDE.md. Emnet godkendt af Jon ✓. Expo-projekt oprettes og kører på Android                            |
 | 48  | 23/11–29/11   | Scryfall-kald, kortvisning med tildækning, gæt-logik, liv og score                                               |
 | 49  | 30/11–4/12    | Afslør-animation, navigation, game over. **Video under 1 min. sendes til jone@ek.dk senest fre. 4/12 kl. 23.59** |
 | 50  | 7/12–13/12    | Firebase Auth og Firestore-highscores                                                                            |
