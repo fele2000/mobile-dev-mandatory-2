@@ -1,11 +1,9 @@
 import { useEffect, useRef } from "react";
 import { Animated, Image, StyleSheet, View } from "react-native";
 
-// Shows a card with its name bar covered.
-// When "revealed" becomes true, the cover fades away.
-// The cover uses percentages, so it fits the image on any screen size.
+// Card with a covered name. The cover fades away when "revealed" is true.
 export default function CardImage({ imageUri, revealed, width }) {
-  // 1 = cover fully visible, 0 = cover gone. useRef keeps the same value between renders.
+  // 1 = covered, 0 = revealed
   const coverOpacity = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
@@ -16,7 +14,7 @@ export default function CardImage({ imageUri, revealed, width }) {
         useNativeDriver: true,
       }).start();
     } else {
-      coverOpacity.setValue(1); // New card: cover the name again right away.
+      coverOpacity.setValue(1); // New card: cover again
     }
   }, [revealed]);
 
@@ -30,7 +28,7 @@ export default function CardImage({ imageUri, revealed, width }) {
 
 const styles = StyleSheet.create({
   card: {
-    aspectRatio: 488 / 680, // Scryfall "normal" image size. The width comes from the "width" prop.
+    aspectRatio: 488 / 680, // Scryfall image size
   },
   image: {
     width: "100%",

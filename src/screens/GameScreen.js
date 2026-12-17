@@ -12,7 +12,7 @@ import useGame from "../hooks/useGame";
 import CardImage from "../components/CardImage";
 import GuessInput from "../components/GuessInput";
 
-// Height reserved below the card for the text field (or the result and button).
+// Space for the text field or the result
 const SPACE_BELOW_CARD = 155;
 
 export default function GameScreen({ navigation }) {
@@ -20,9 +20,7 @@ export default function GameScreen({ navigation }) {
   const { width: screenWidth } = useWindowDimensions();
   const [contentHeight, setContentHeight] = useState(0);
 
-  // The card is as big as possible: at most 90% of the screen width, and small enough
-  // that the text field still fits below it. When the keyboard opens, KeyboardAvoidingView
-  // makes the content area smaller, onLayout gives us the new height, and the card shrinks.
+  // Max 90% of the screen width. Shrinks when the keyboard opens.
   const cardWidth = Math.max(
     0,
     Math.min(screenWidth * 0.9, (contentHeight - SPACE_BELOW_CARD) * (488 / 680))
@@ -75,7 +73,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   content: {
-    flex: 1, // takes all the space below the header
+    flex: 1,
     width: "100%",
     alignItems: "center",
     gap: 12,

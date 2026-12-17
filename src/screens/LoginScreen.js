@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button, KeyboardAvoidingView, StyleSheet, Text, TextInput } from "react-native";
 import { login, register } from "../services/auth";
 
-// Log in, or create an account. When it works, the navigator shows the Home screen by itself.
+// AppNavigator shows the Home screen after login
 export default function LoginScreen() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -25,7 +25,6 @@ export default function LoginScreen() {
     }
   }
 
-  // KeyboardAvoidingView pushes the content up when the keyboard opens.
   return (
     <KeyboardAvoidingView style={styles.container} behavior="padding">
       <Text style={styles.title}>Guess the Commander</Text>

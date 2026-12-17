@@ -153,8 +153,9 @@ Firebase-konfigurationen ligger i `.env` (ikke committed). Skabelonen er `.env.e
 
 ## 7. Aflevering
 
-- Screenshots af koden og af appen
-- Forklaring af det vigtigste i koden
+- Screenshots af koden og af appen (ligger i `screenshots/code` og `screenshots/app`)
+- Forklaring af det vigtigste i koden (`FORKLARING.md`)
+- Frist for Mandatory 2: **fredag 18/12-2026 kl. 12.00**
 - Demo-video under 1 minut (frist 4/12)
 
 ## 8. Mulige udvidelser (kun hvis der er tid)

@@ -11,9 +11,9 @@ import HighscoreScreen from "../screens/HighscoreScreen";
 const Stack = createNativeStackNavigator();
 
 export default function AppNavigator() {
-  const [user, setUser] = useState(undefined); // undefined = still checking if someone is logged in
+  const [user, setUser] = useState(undefined); // undefined = still checking
 
-  // Listen for login/logout. The returned function stops listening when the component is removed.
+  // Listen for login and logout
   useEffect(() => {
     return onUserChanged(setUser);
   }, []);
@@ -22,7 +22,7 @@ export default function AppNavigator() {
     return null;
   }
 
-  // Logged in: the game screens. Logged out: only the login screen.
+  // Show the login screen until the user is logged in
   return (
     <NavigationContainer>
       <Stack.Navigator>

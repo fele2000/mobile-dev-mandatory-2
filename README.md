@@ -60,8 +60,11 @@ src/
 
 Skærmene kalder aldrig `fetch` eller Firebase direkte, kun gennem `services/` og `hooks/`.
 
+Se [FORKLARING.md](FORKLARING.md) for en uddybning af, hvordan de vigtigste dele af koden virker.
+
 ## Dokumentation
 
+- [FORKLARING.md](FORKLARING.md): gennemgang af appen og det vigtigste i koden, med screenshots side om side
 - [PLAN.md](PLAN.md): projektplan, tekniske detaljer og faldgruber, skærme, datamodel og milepæle
 
 ## Ansvarsfraskrivelse

@@ -1,4 +1,4 @@
-// Firebase setup. The config values come from the .env file (see .env.example).
+// The config values come from .env
 import { initializeApp } from "firebase/app";
 import { getReactNativePersistence, initializeAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
@@ -13,7 +13,7 @@ const app = initializeApp({
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 });
 
-// AsyncStorage remembers the login, so the user stays logged in after closing the app.
+// Keeps the user logged in after closing the app
 export const auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage),
 });

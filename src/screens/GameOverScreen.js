@@ -6,7 +6,7 @@ export default function GameOverScreen({ navigation, route }) {
   const { score } = route.params;
   const [saved, setSaved] = useState(false);
 
-  // Save the score once, when the screen opens.
+  // Save the score when the screen opens
   useEffect(() => {
     saveScore(score).then(() => setSaved(true));
   }, []);

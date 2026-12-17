@@ -1,4 +1,4 @@
-// All game logic: lives, score, the current card and the player's guess.
+// Game logic: lives, score, card and guess
 import { useEffect, useState } from "react";
 import { fetchAllNames, fetchRandomCard } from "../services/scryfall";
 
@@ -13,7 +13,7 @@ export default function useGame() {
 
   async function nextCard() {
     setGuess(null);
-    setCard(null); // Shows a loading spinner, so you can't guess on the old card.
+    setCard(null); // Shows the loading spinner
     setCard(await fetchRandomCard());
   }
 
@@ -26,7 +26,7 @@ export default function useGame() {
     }
   }
 
-  // Start the game: get the first card and the names for the suggestions.
+  // Start the game
   useEffect(() => {
     nextCard();
     fetchAllNames().then(setNames);

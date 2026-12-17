@@ -30,7 +30,7 @@ export default function HighscoreScreen() {
             {index + 1}. {item.name}
           </Text>
           <Text style={styles.text}>{item.score}</Text>
-          {/* Only your own score can be deleted. */}
+          {/* Only delete your own score */}
           {item.id === getMyUserId() && <Button title="Delete" onPress={handleDelete} />}
         </View>
       )}

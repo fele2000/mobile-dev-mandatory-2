@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
-// Text field with a list of suggested names above it (so the keyboard doesn't hide it).
-// Tapping a suggestion makes the guess.
+// Text field with suggestions. Tapping a suggestion makes the guess.
 export default function GuessInput({ names, onGuess }) {
   const [text, setText] = useState("");
 
-  // Only show names that start with what the player has typed.
+  // Names that start with the typed text
   const suggestions =
     text.length > 0
       ? names.filter((name) => name.toLowerCase().startsWith(text.toLowerCase()))
@@ -29,7 +28,7 @@ export default function GuessInput({ names, onGuess }) {
       <FlatList
         style={styles.list}
         data={suggestions}
-        inverted // first suggestion at the bottom, closest to the text field
+        inverted // first suggestion at the bottom
         keyExtractor={(name) => name}
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
@@ -54,7 +53,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   list: {
-    // Placed right above the text field, on top of the card, without moving the layout.
+    // Above the text field, on top of the card
     position: "absolute",
     bottom: "100%",
     left: 0,

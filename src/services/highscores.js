@@ -1,5 +1,4 @@
-// Highscores in Firestore. Each user has one document (id = user id) with their best score.
-//   highscores/{userId}  ->  { name, score }
+// One document per user: highscores/{userId} -> { name, score }
 import {
   collection,
   deleteDoc,
@@ -14,7 +13,7 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "./firebase";
 
-// Create the user's highscore, or update it if the new score is better.
+// Only saves the best score
 export async function saveScore(score) {
   const user = auth.currentUser;
   const ref = doc(db, "highscores", user.uid);
@@ -27,19 +26,18 @@ export async function saveScore(score) {
   }
 }
 
-// Read the top 20 scores, best first.
+// Read the top 20
 export async function getHighscores() {
   const q = query(collection(db, "highscores"), orderBy("score", "desc"), limit(20));
   const snapshot = await getDocs(q);
   return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
-// Delete the logged-in user's own highscore.
+// Delete
 export async function deleteMyScore() {
   await deleteDoc(doc(db, "highscores", auth.currentUser.uid));
 }
 
-// The logged-in user's id, so a screen can see which row is theirs.
 export function getMyUserId() {
   return auth.currentUser.uid;
 }

@@ -1,4 +1,4 @@
-// Login, logout and account creation with Firebase Auth (email and password).
+// Firebase Auth with email and password
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -10,7 +10,7 @@ import { auth } from "./firebase";
 
 export async function register(name, email, password) {
   const result = await createUserWithEmailAndPassword(auth, email, password);
-  // Save the name on the user, so we can show it in the highscore list.
+  // The name is shown in the highscore list
   await updateProfile(result.user, { displayName: name });
 }
 
@@ -22,8 +22,7 @@ export async function logout() {
   await signOut(auth);
 }
 
-// Calls "callback" with the user (or null) every time someone logs in or out.
-// Returns a function that stops listening.
+// Runs the callback on every login and logout
 export function onUserChanged(callback) {
   return onAuthStateChanged(auth, callback);
 }
