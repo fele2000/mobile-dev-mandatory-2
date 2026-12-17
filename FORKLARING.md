@@ -83,7 +83,8 @@ komponenten får som prop. Gættet er derfor altid et navn fra listen, og spille
 |---|---|
 | <img src="screenshots/app/GameScreenWrong.jpg" width="220"> | `src/hooks/useGame.js`<br><img src="screenshots/code/useGame.png" width="520"> |
 
-Al spillogik ligger i min egen hook, `useGame`. `GameScreen` skal derfor kun vise det, den får tilbage.
+Al spillogik ligger i min egen hook, `useGame`. `GameScreen` skal derfor kun vise det, den får tilbage:
+hjerterne, scoren og teksten "Correct!" eller "Wrong!".
 
 - `makeGuess` sammenligner gættet med kortets navn. Er det rigtigt, stiger scoren med 1. Ellers mister man et liv.
 - `nextCard` nulstiller gættet og henter et nyt kort. Imens er `card` lig `null`, og så viser skærmen en spinner.
@@ -91,9 +92,15 @@ Al spillogik ligger i min egen hook, `useGame`. `GameScreen` skal derfor kun vis
 
 ## 5. Tildækning og animation
 
-| App | Kode |
+| Før gættet | Efter gættet |
 |---|---|
-| <img src="screenshots/app/GameScreenCorrect.jpg" width="220"> | `src/components/CardImage.js`<br><img src="screenshots/code/CardImage.png" width="520"> |
+| <img src="screenshots/app/GameScreen.jpg" width="220"> | <img src="screenshots/app/GameScreenCorrect.jpg" width="220"> |
+
+*Billederne viser to forskellige kort.*
+
+`src/components/CardImage.js`
+
+<img src="screenshots/code/CardImage.png" width="520">
 
 Navnet er dækket af en `Animated.View`, der ligger oven på billedet. Når spilleren har gættet, bliver `revealed` til `true`, og
 `Animated.timing` ændrer gennemsigtigheden fra 1 til 0 på et halvt sekund. Ved et nyt kort sættes den straks tilbage til 1.
@@ -102,18 +109,32 @@ Navnet er dækket af en `Animated.View`, der ligger oven på billedet. Når spil
 
 ### Samme kort i to størrelser
 
-| Uden tastatur | Med tastatur | Kode |
-|---|---|---|
-| <img src="screenshots/app/GameScreen.jpg" width="180"> | <img src="screenshots/app/GameScreenWithKeyboard.jpg" width="180"> | <img src="screenshots/code/CardStyle.png" width="340"> |
+| Uden tastatur | Med tastatur |
+|---|---|
+| <img src="screenshots/app/GameScreen.jpg" width="220"> | <img src="screenshots/app/GameScreenWithKeyboard.jpg" width="220"> |
 
-Kortet bliver mindre, når tastaturet åbner, så der er plads til tekstfeltet. Tildækningen er placeret med procenter i stedet for
-faste pixels, så den dækker navnet uanset kortets størrelse.
+**Kortets størrelse** beregnes i `src/screens/GameScreen.js`:
+
+<img src="screenshots/code/KeyBoard.png" width="620">
+
+Når tastaturet åbner, gør `KeyboardAvoidingView` området til kortet lavere. `onLayout` (længere nede i samme fil) måler den nye
+højde og gemmer den i `contentHeight`, og så beregnes `cardWidth` igen. Kortet fylder højst 90 % af skærmens bredde, og der er altid afsat plads til
+tekstfeltet under det (`SPACE_BELOW_CARD`). Bredden sendes til `CardImage` som prop.
+
+**Tildækningens størrelse** følger kortet og bestemmes af stylen i `src/components/CardImage.js`:
+
+<img src="screenshots/code/CardStyle.png" width="390">
+
+`aspectRatio` giver kortet den rigtige højde ud fra bredden. Tildækningen er placeret med procenter i stedet for faste pixels,
+så den dækker navnet uanset kortets størrelse.
 
 ## 6. Highscores i Firestore
 
-| Game over | Før ny rekord | Efter ny rekord |
+| Før: rekorden er 0 | Nyt spil: score 1 | Efter: rekorden er 1 |
 |---|---|---|
-| <img src="screenshots/app/GameOverScreen.jpg" width="200"> | <img src="screenshots/app/HighscoreScreen.jpg" width="200"> | <img src="screenshots/app/HighscoreScreenPoints.jpg" width="200"> |
+| <img src="screenshots/app/HighscoreScreen.jpg" width="200"> | <img src="screenshots/app/GameOverScreen.jpg" width="200"> | <img src="screenshots/app/HighscoreScreenPoints.jpg" width="200"> |
+
+Når game over-skærmen åbner, kalder den `saveScore`. Her er 1 bedre end den gamle rekord på 0, så dokumentet opdateres.
 
 `src/services/highscores.js`
 
